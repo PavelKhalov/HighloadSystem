@@ -6,6 +6,7 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.khalov.analyticsservice.dto.BasketItems;
+import ru.khalov.analyticsservice.dto.ReportAgg;
 import ru.khalov.analyticsservice.dto.response.MonthlyReportResponse;
 import ru.khalov.analyticsservice.entity.Statistic;
 import ru.khalov.analyticsservice.event.OrderCreateEvent;
@@ -69,21 +70,10 @@ public class AnalyticsService {
     }
 
     private MonthlyReportResponse buildReport(Instant from, Instant to){
-        long orderCount = statisticRepository
-                .countByCreatedAtGreaterThanEqualAndCreatedAtLessThan(from, to);
-
-        List<Statistic> rows = statisticRepository
-                .findAllByCreatedAtGreaterThanEqualAndCreatedAtLessThan(from, to);
-
-        long itemCount = rows.stream()
-                .mapToLong(Statistic::getItemCount)
-                .sum();
-
-        BigDecimal totalRevenue = rows.stream()
-                .map(Statistic::getTotalPrice)
-                .filter(java.util.Objects::nonNull)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-
-        return new MonthlyReportResponse(from, to, orderCount, itemCount, totalRevenue);
+        ReportAgg a = statisticRepository.aggregate(from, to);
+        return new MonthlyReportResponse(from, to,
+                a.orderCount() == null ? 0 : a.orderCount(),
+                a.itemCount() == null ? 0 : a.itemCount(),
+                a.totalRevenue() == null ? BigDecimal.ZERO : a.totalRevenue());
     }
 }

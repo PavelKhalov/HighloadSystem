@@ -15,6 +15,6 @@ public record CreateCardRequest (
         BigDecimal startedBalance
 ){
     public String getLastFourDigits(){
-        return cardNumber.substring(11, 15);
+        return cardNumber.substring(cardNumber.length() - 4);
     }
 }

@@ -32,6 +32,8 @@ public class CardService {
                 userId
         );
 
+        card.setBalance(request.startedBalance());
+
         cardRepository.save(card);
 
         return new CardResponse(request.getLastFourDigits(), request.startedBalance());
@@ -57,12 +59,10 @@ public class CardService {
 
     @Transactional
     public String deposit(Long userId, DepositRequest request){
-        Card card = cardRepository.findByUserId(userId).orElseThrow(() ->
+        Card card = cardRepository.findByUserIdForUpdate(userId).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "this user dont have a card"));
 
-        BigDecimal currentBalance = card.getBalance();
-
-        card.setBalance(currentBalance.add(request.amount()));
+        card.setBalance(card.getBalance().add(request.amount()));
 
         cardRepository.flush();
 

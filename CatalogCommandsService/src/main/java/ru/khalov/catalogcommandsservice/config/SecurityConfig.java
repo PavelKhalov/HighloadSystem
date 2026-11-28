@@ -25,7 +25,7 @@ public class SecurityConfig {
         return http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(r -> r
-                        .requestMatchers("/products/**").hasRole("SELLER")
+                        .requestMatchers("/catalog/**").hasRole("SELLER")
                         .anyRequest().authenticated())
                 .sessionManagement(s -> s
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
