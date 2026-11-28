@@ -1,12 +1,14 @@
 package ru.khalov.paymantservice.client;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import ru.khalov.paymantservice.client.dto.DivideResult;
 import ru.khalov.paymantservice.client.dto.request.CardDebitRequest;
 import ru.khalov.paymantservice.client.dto.request.ChargeRequest;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class PaymentClient {
@@ -25,6 +27,7 @@ public class PaymentClient {
 
             return  result != null ? result : DivideResult.decline();
         } catch (Exception e){
+            log.warn("Payment call failed: {}", e.getMessage());
             return DivideResult.decline();
         }
     }

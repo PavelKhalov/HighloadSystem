@@ -27,7 +27,7 @@ public class OrderCacheService {
     private final RedisTemplate<String, Order> redisTemplate;
     private final StringRedisTemplate stringRedisTemplate;
 
-    @KafkaListener(topics = "order-topic")
+    @KafkaListener(topics = "order-topic", containerFactory = "containerFactory")
     public void addInCache(OrderCreateEvent event){
         var order = new Order();
         order.setId(event.getOrderId());
