@@ -61,4 +61,9 @@ export default function () {
   const prod = postJson(`${BASE}/api/catalog`, { title: 'smoke', priceOneProduct: 10.5, quantity: 5 },
     auth(seller.token, 'catalog_create', { responseCallback: any }));
   check(prod, { 'SELLER POST /api/catalog = 201': (r) => r.status === 201 });
+  if (prod.status === 201) {
+    sleep(2); // Kafka -> CatalogQueries
+    const after = http.get(`${BASE}/api/catalog`, auth(seller.token, 'catalog_list_after', { responseCallback: any }));
+    check(after, { 'SELLER GET /api/catalog = 200 после создания товара': (r) => r.status === 200 });
+  }
 }
