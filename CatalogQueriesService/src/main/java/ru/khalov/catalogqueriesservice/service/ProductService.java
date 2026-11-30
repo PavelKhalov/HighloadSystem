@@ -21,7 +21,7 @@ public class ProductService {
 
     private final ProductRepository productRepository;
 
-    @KafkaListener(topics = "catalog-topic")
+    @KafkaListener(topics = "catalog-topic", containerFactory = "containerFactory")
     public void saveProduct(CreateProductEvent event){
         Product product = new Product();
 

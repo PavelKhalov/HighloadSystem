@@ -22,13 +22,6 @@ public class KafkaConfig {
     private Environment env;
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, Object> containerFactory(ConsumerFactory<String, Object> consumerFactory){
-        var factory = new ConcurrentKafkaListenerContainerFactory<String, Object>();
-        factory.setConsumerFactory(consumerFactory);
-        return factory;
-    }
-
-    @Bean
     public ConsumerFactory<String, Object> consumerFactory(){
         Map<String, Object> config = new HashMap<>();
 
@@ -40,7 +33,16 @@ public class KafkaConfig {
         config.put(JacksonJsonDeserializer.TRUSTED_PACKAGES, "ru.khalov.*");
         config.put(JacksonJsonDeserializer.USE_TYPE_INFO_HEADERS, false);
         config.put(JacksonJsonDeserializer.VALUE_DEFAULT_TYPE, "ru.khalov.orderqueriesservice.event.OrderCreateEvent");
+        config.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         return new DefaultKafkaConsumerFactory<>(config);
+    }
+
+    @Bean
+    public ConcurrentKafkaListenerContainerFactory<String, Object> containerFactory(ConsumerFactory<String, Object> consumerFactory){
+        var factory = new ConcurrentKafkaListenerContainerFactory<String, Object>();
+        factory.setConsumerFactory(consumerFactory);
+        factory.setConcurrency(3);
+        return factory;
     }
 
 }
