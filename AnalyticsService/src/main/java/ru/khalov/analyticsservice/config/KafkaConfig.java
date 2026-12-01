@@ -47,6 +47,7 @@ public class KafkaConfig {
             ConsumerFactory<String, Object> consumerFactory) {
         var factory = new ConcurrentKafkaListenerContainerFactory<String, Object>();
         factory.setConsumerFactory(consumerFactory);
+        factory.setConcurrency(3);
         return factory;
     }
 }

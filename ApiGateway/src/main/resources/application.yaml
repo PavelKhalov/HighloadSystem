@@ -53,7 +53,7 @@ spring:
                 key-resolver: "#{@userKeyResolver}"
                 redis-rate-limiter.replenishRate: 20
                 redis-rate-limiter.burstCapacity: 40
-                redis-rate-limiter.requestTokens: 1
+                redis-rate-limiter.requestedTokens: 1
 
   data:
     redis:

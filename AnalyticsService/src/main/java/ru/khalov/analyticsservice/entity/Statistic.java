@@ -18,6 +18,8 @@ public class Statistic {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    //// Добавить sellerId и накинуть индекс надо бы для оптимизации
+
     @Column(name = "event_id", nullable = false, unique = true)
     private UUID eventId;
 

@@ -87,6 +87,7 @@ public class KafkaConfig {
         var containerFactory = new ConcurrentKafkaListenerContainerFactory<String, Object>();
         containerFactory.setConsumerFactory(consumerFactory);
         containerFactory.setCommonErrorHandler(err);
+        containerFactory.setConcurrency(3);
 
         return containerFactory;
     }
