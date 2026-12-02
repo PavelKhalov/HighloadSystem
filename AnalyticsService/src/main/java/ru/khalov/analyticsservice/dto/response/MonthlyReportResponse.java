@@ -3,10 +3,9 @@ package ru.khalov.analyticsservice.dto.response;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-/**
- * Отчёт за период (по умолчанию — последний месяц).
- */
+
 public record MonthlyReportResponse(
+        Long sellerId,
         Instant from,
         Instant to,
         long orderCount,
